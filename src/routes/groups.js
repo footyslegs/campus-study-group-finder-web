@@ -2,6 +2,7 @@
 
 const express = require('express');
 const { readSignIn, studentFromSession } = require('../services/signIn');
+const { toListRow } = require('../services/groupView');
 
 /**
  * Builds the routes of the application. The handlers only pass data between
@@ -9,9 +10,9 @@ const { readSignIn, studentFromSession } = require('../services/signIn');
  * the services so they can be tested without a browser.
  *
  * @param {StudyGroupManager} manager the store that holds every study group
- * @returns {express.Router} a router with the sign in pages
+ * @returns {express.Router} a router with the sign in and group list pages
  */
-function createRouter(manager) { // eslint-disable-line no-unused-vars -- used once the group pages are added
+function createRouter(manager) {
   const router = express.Router();
 
   router.get('/', (request, response) => {
@@ -47,6 +48,11 @@ function createRouter(manager) { // eslint-disable-line no-unused-vars -- used o
     request.student = student;
     response.locals.student = student;
     next();
+  });
+
+  router.get('/groups', (request, response) => {
+    const search = typeof request.query.course === 'string' ? request.query.course : '';
+    response.render('groups', { search, groups: manager.search(search).map(toListRow) });
   });
 
   return router;
