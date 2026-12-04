@@ -1,0 +1,12 @@
+<%- include('partials/header', { title: 'Sign in' }) %>
+<h1>Sign in</h1>
+<p>Enter your name and student ID so groups know who joined.</p>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form method="post" action="/sign-in" class="card">
+  <label for="name">Name</label>
+  <input id="name" name="name" value="<%= values.name || '' %>" autofocus>
+  <label for="studentId">Student ID</label>
+  <input id="studentId" name="studentId" value="<%= values.studentId || '' %>">
+  <button type="submit">Sign in</button>
+</form>
+<%- include('partials/footer') %>
