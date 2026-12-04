@@ -30,4 +30,28 @@ function toListRow({ id, group }) {
   };
 }
 
-module.exports = { formatMeetingTime, toListRow };
+/**
+ * Builds everything the group details page shows for one viewer, including
+ * whether that viewer is allowed to join or leave.
+ *
+ * Join is allowed only when the viewer is not a member and the group has a
+ * free seat. Leave is allowed only for members other than the organizer.
+ *
+ * @param {number} id the ID of the group
+ * @param {StudyGroup} group the group to describe
+ * @param {Student} viewer the signed in student who is looking at the page
+ * @returns {object} the values the details page shows
+ */
+function toDetails(id, group, viewer) {
+  const isMember = group.isMember(viewer);
+  return {
+    ...toListRow({ id, group }),
+    organizer: group.organizer.toString(),
+    members: group.members.map((member) => member.toString()),
+    openSeats: group.openSeats,
+    canJoin: !isMember && !group.isFull(),
+    canLeave: isMember && !group.isOrganizer(viewer)
+  };
+}
+
+module.exports = { formatMeetingTime, toListRow, toDetails };

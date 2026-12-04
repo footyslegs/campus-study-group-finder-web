@@ -3,7 +3,7 @@
 const express = require('express');
 const { readSignIn, studentFromSession } = require('../services/signIn');
 const { readGroupForm } = require('../services/groupForm');
-const { toListRow } = require('../services/groupView');
+const { toListRow, toDetails } = require('../services/groupView');
 
 /**
  * Builds the routes of the application. The handlers only pass data between
@@ -62,8 +62,8 @@ function createRouter(manager) {
 
   router.post('/groups', (request, response) => {
     try {
-      manager.createGroup(readGroupForm(request.body, request.student));
-      response.redirect('/groups');
+      const { id } = manager.createGroup(readGroupForm(request.body, request.student));
+      response.redirect(`/groups/${id}`);
     } catch (problem) {
       response.status(400).render('new-group', {
         error: `Could not create the group: ${problem.message}.`,
@@ -72,7 +72,53 @@ function createRouter(manager) {
     }
   });
 
+  router.param('id', (request, response, next, id) => {
+    const group = manager.findById(Number(id));
+    if (!group) {
+      response.status(404).render('not-found');
+      return;
+    }
+    request.group = group;
+    next();
+  });
+
+  router.get('/groups/:id', (request, response) => {
+    response.render('group', {
+      error: null,
+      group: toDetails(Number(request.params.id), request.group, request.student)
+    });
+  });
+
+  router.post('/groups/:id/join', (request, response) => {
+    changeMembership(request, response, () => request.group.addMember(request.student));
+  });
+
+  router.post('/groups/:id/leave', (request, response) => {
+    changeMembership(request, response, () => request.group.removeMember(request.student));
+  });
+
   return router;
+}
+
+/**
+ * Runs a join or leave action and shows the group again. When the group
+ * refuses the change, the page is shown with the reason instead.
+ *
+ * @param {express.Request} request the request, with group and student set
+ * @param {express.Response} response the response to write to
+ * @param {Function} change the action to run, it throws when it is refused
+ */
+function changeMembership(request, response, change) {
+  const id = Number(request.params.id);
+  try {
+    change();
+    response.redirect(`/groups/${id}`);
+  } catch (problem) {
+    response.status(409).render('group', {
+      error: `That did not work: ${problem.message}.`,
+      group: toDetails(id, request.group, request.student)
+    });
+  }
 }
 
 module.exports = createRouter;

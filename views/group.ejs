@@ -1,0 +1,23 @@
+<%- include('partials/header', { title: group.title }) %>
+<p><a href="/groups">&larr; All study groups</a></p>
+<h1><%= group.courseCode %>: <%= group.title %></h1>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<dl class="card">
+  <dt>Location</dt><dd><%= group.location %></dd>
+  <dt>Meets</dt><dd><%= group.meetingTime %></dd>
+  <dt>Organizer</dt><dd><%= group.organizer %></dd>
+  <dt>Open seats</dt><dd><%= group.openSeats %> of <%= group.capacity %></dd>
+</dl>
+<h2>Members (<%= group.memberCount %>)</h2>
+<ul>
+  <% group.members.forEach((member) => { %><li><%= member %></li><% }) %>
+</ul>
+<div class="actions">
+  <form method="post" action="/groups/<%= group.id %>/join">
+    <button type="submit" <%= group.canJoin ? '' : 'disabled' %>>Join</button>
+  </form>
+  <form method="post" action="/groups/<%= group.id %>/leave">
+    <button type="submit" class="secondary" <%= group.canLeave ? '' : 'disabled' %>>Leave</button>
+  </form>
+</div>
+<%- include('partials/footer') %>
