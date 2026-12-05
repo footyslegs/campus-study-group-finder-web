@@ -1,0 +1,30 @@
+<%- include('partials/header', { title: 'Study groups' }) %>
+<h1>Study groups</h1>
+<form method="get" action="/groups" class="search">
+  <label for="course">Search by course code</label>
+  <input id="course" name="course" value="<%= search %>" placeholder="COMP 4420">
+  <button type="submit">Search</button>
+  <a href="/groups">Show all</a>
+</form>
+<p><a class="button" href="/groups/new">Create a group</a></p>
+<% if (groups.length === 0) { %>
+  <p class="empty">No study groups <%= search ? 'match that course code' : 'yet. Create the first one' %>.</p>
+<% } else { %>
+  <table>
+    <thead>
+      <tr><th>Course</th><th>Title</th><th>Location</th><th>Meets</th><th>Members</th></tr>
+    </thead>
+    <tbody>
+      <% groups.forEach((group) => { %>
+        <tr>
+          <td><%= group.courseCode %></td>
+          <td><a href="/groups/<%= group.id %>"><%= group.title %></a></td>
+          <td><%= group.location %></td>
+          <td><%= group.meetingTime %></td>
+          <td><%= group.memberCount %>/<%= group.capacity %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('partials/footer') %>

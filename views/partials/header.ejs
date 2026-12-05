@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Campus Study Group Finder</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Campus Study Group Finder</a>
+    <% if (student) { %>
+      <form class="sign-out" method="post" action="/sign-out">
+        <span>Signed in as <%= student.toString() %></span>
+        <button type="submit" class="link-button">Sign out</button>
+      </form>
+    <% } %>
+  </header>
+  <main>
