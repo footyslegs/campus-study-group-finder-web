@@ -2,6 +2,7 @@
 
 const express = require('express');
 const { readSignIn, studentFromSession } = require('../services/signIn');
+const { readGroupForm } = require('../services/groupForm');
 const { toListRow } = require('../services/groupView');
 
 /**
@@ -10,7 +11,7 @@ const { toListRow } = require('../services/groupView');
  * the services so they can be tested without a browser.
  *
  * @param {StudyGroupManager} manager the store that holds every study group
- * @returns {express.Router} a router with the sign in and group list pages
+ * @returns {express.Router} a router with the sign in and study group pages
  */
 function createRouter(manager) {
   const router = express.Router();
@@ -53,6 +54,22 @@ function createRouter(manager) {
   router.get('/groups', (request, response) => {
     const search = typeof request.query.course === 'string' ? request.query.course : '';
     response.render('groups', { search, groups: manager.search(search).map(toListRow) });
+  });
+
+  router.get('/groups/new', (request, response) => {
+    response.render('new-group', { error: null, values: {} });
+  });
+
+  router.post('/groups', (request, response) => {
+    try {
+      manager.createGroup(readGroupForm(request.body, request.student));
+      response.redirect('/groups');
+    } catch (problem) {
+      response.status(400).render('new-group', {
+        error: `Could not create the group: ${problem.message}.`,
+        values: request.body
+      });
+    }
   });
 
   return router;

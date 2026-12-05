@@ -1,0 +1,18 @@
+<%- include('partials/header', { title: 'Create a group' }) %>
+<h1>Create a group</h1>
+<% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<form method="post" action="/groups" class="card">
+  <label for="courseCode">Course code</label>
+  <input id="courseCode" name="courseCode" value="<%= values.courseCode || '' %>" placeholder="COMP 4420" autofocus>
+  <label for="title">Title</label>
+  <input id="title" name="title" value="<%= values.title || '' %>" placeholder="Exam 2 review">
+  <label for="location">Location</label>
+  <input id="location" name="location" value="<%= values.location || '' %>" placeholder="Library room 204">
+  <label for="meetingTime">Meeting time</label>
+  <input id="meetingTime" name="meetingTime" type="datetime-local" value="<%= values.meetingTime || '' %>">
+  <label for="capacity">Capacity (2 to 50)</label>
+  <input id="capacity" name="capacity" type="number" min="2" max="50" value="<%= values.capacity || '' %>">
+  <button type="submit">Create group</button>
+  <a href="/groups">Cancel</a>
+</form>
+<%- include('partials/footer') %>
