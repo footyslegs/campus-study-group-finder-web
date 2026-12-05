@@ -4,15 +4,15 @@ One sprint covers the whole MVP for Project 2. Each task is done on its own feat
 
 | Task | Story | Feature branch | Estimate (hours) | Status |
 |------|-------|----------------|------------------|--------|
-| T-1 Base Node.js project, lint, syntax check and CI workflow | Setup | `setup/base-project` | 1 | To do |
-| T-2 Product backlog and sprint backlog | Setup | `docs/backlogs` | 0.5 | To do |
-| T-3 Student and course code rules with tests | US-2, US-3 | `feature/student-and-course-code` | 1 | To do |
-| T-4 Study group and study group manager with tests | US-1, US-3 | `feature/study-group-model` | 1.5 | To do |
-| T-5 Sign in and sign out pages | US-2 | `feature/sign-in` | 1 | To do |
-| T-6 Group list page with course search | US-1 | `feature/group-list` | 1 | To do |
-| T-7 Create group page | US-4 | `feature/create-group` | 1 | To do |
-| T-8 Group details page with join and leave | US-5 | `feature/join-leave` | 1 | To do |
-| T-9 Deployment guide and README | Release | `docs/deployment` | 1 | To do |
+| T-1 Base Node.js project, lint, syntax check and CI workflow | Setup | `setup/base-project` | 1 | Done |
+| T-2 Product backlog and sprint backlog | Setup | `docs/backlogs` | 0.5 | Done |
+| T-3 Student and course code rules with tests | US-2, US-3 | `feature/student-and-course-code` | 1 | Done |
+| T-4 Study group and study group manager with tests | US-1, US-3 | `feature/study-group-model` | 1.5 | Done |
+| T-5 Sign in and sign out pages | US-2 | `feature/sign-in` | 1 | Done |
+| T-6 Group list page with course search | US-1 | `feature/group-list` | 1 | Done |
+| T-7 Create group page | US-4 | `feature/create-group` | 1 | Done |
+| T-8 Group details page with join and leave | US-5 | `feature/join-leave` | 1 | Done |
+| T-9 Deployment guide and README | Release | `docs/readme`, `docs/deployment` | 1 | Done |
 
 Total estimate: 9 hours.
 
