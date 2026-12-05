@@ -13,11 +13,11 @@ describe('the create group page', () => {
     expect(response.text).toContain('Course code');
   });
 
-  test('a valid group is stored and appears in the list', async () => {
+  test('a valid group is stored and opens on its own page', async () => {
     const manager = new StudyGroupManager();
     const agent = await signedIn(createApp({ manager }), 'Ada', '1');
 
-    await agent.post('/groups').type('form').send(validGroupForm).expect(302).expect('Location', '/groups');
+    await agent.post('/groups').type('form').send(validGroupForm).expect(302).expect('Location', '/groups/1');
 
     const response = await agent.get('/groups').expect(200);
     expect(response.text).toContain('COMP 4420');
